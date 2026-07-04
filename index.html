@@ -1,379 +1,223 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="google-site-verification" content="JwsDk0uEhNOVf-cedZI1-5mAg32D6QBWBX4jkS-qtg0" />
-  <meta name="description" content="Giorgio Cosentino — Full-Stack Developer & Computer/Biomedical Engineer. Linux, automation, open-source packaging and machine learning projects.">
-  <meta name="theme-color" content="#0f0f11">
-  <meta property="og:title" content="Giorgio Cosentino | Portfolio">
-  <meta property="og:description" content="Full-Stack Developer & Computer/Biomedical Engineer. Linux, automation, open-source packaging and machine learning projects.">
-  <meta property="og:type" content="website">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%230f0f11%22/><text x=%2250%22 y=%2268%22 font-size=%2258%22 font-family=%22Arial%22 font-weight=%22700%22 fill=%22%2361dafb%22 text-anchor=%22middle%22>GC</text></svg>">
-  <title>Giorgio Cosentino | Portfolio</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-  <style>
-    /* Reset */
-    * {margin:0; padding:0; box-sizing:border-box;}
-    html {scroll-behavior:smooth;}
-    body {
-      font-family:'Inter', Arial, sans-serif;
-      background:#0f0f11;
-      color:#e6e6e6;
-      display:flex;
-      line-height:1.6;
-      overflow-x:hidden;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="google-site-verification" content="JwsDk0uEhNOVf-cedZI1-5mAg32D6QBWBX4jkS-qtg0" />
+<meta name="description" content="Giorgio Cosentino — Full-Stack Developer & Computer/Biomedical Engineer. Linux, automation, open-source packaging and machine learning projects.">
+<meta name="theme-color" content="#0B0F19">
+<meta property="og:title" content="Giorgio Cosentino | Portfolio">
+<meta property="og:description" content="Full-Stack Developer & Computer/Biomedical Engineer. Linux, automation, open-source packaging and machine learning projects.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%230B0F19%22/><text x=%2250%22 y=%2268%22 font-size=%2258%22 font-family=%22Arial%22 font-weight=%22700%22 fill=%22%236366F1%22 text-anchor=%22middle%22>GC</text></svg>">
+<title>Giorgio Cosentino | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0B0F19;
+    --surface:#141B2D;
+    --border:rgba(255,255,255,.06);
+    --accent:#6366F1;
+    --accent-soft:rgba(99,102,241,.12);
+    --text:#F8FAFC;
+    --text-muted:#94A3B8;
+    --radius:14px;
+    --space-1:8px; --space-2:16px; --space-3:24px; --space-4:32px;
+    --space-5:48px; --space-6:64px; --space-7:96px; --space-8:128px;
+    --max-w:1120px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter',system-ui,sans-serif;
+    background:
+      radial-gradient(circle at 1px 1px, rgba(255,255,255,.05) 1px, transparent 0) 0 0/24px 24px,
+      var(--bg);
+    color:var(--text);
+    line-height:1.6;
+  }
+  a{color:inherit; text-decoration:none;}
+  :focus-visible{outline:2px solid var(--accent); outline-offset:3px;}
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation-duration:.001ms !important; transition-duration:.001ms !important; scroll-behavior:auto !important;}
+  }
+  .wrap{max-width:var(--max-w); margin:0 auto; padding-inline:var(--space-3);}
+  section{padding-block:var(--space-7);}
+  @media (max-width:768px){ section{padding-block:var(--space-5);} }
 
-    a {color:#61dafb; text-decoration:none;}
-    a:hover {text-decoration:underline;}
+  /* Nav */
+  .nav{position:sticky; top:0; z-index:100; background:transparent; transition:background .25s ease, border-color .25s ease; border-bottom:1px solid transparent;}
+  .nav.scrolled{background:rgba(11,15,25,.85); backdrop-filter:blur(8px); border-bottom-color:var(--border);}
+  .nav-inner{display:flex; align-items:center; justify-content:space-between; padding-block:var(--space-2);}
+  .nav-logo{font-weight:700;}
+  .nav-links{display:flex; align-items:center; gap:var(--space-3);}
+  .nav-links a:not(.btn){color:var(--text-muted); font-weight:500; transition:color .2s;}
+  .nav-links a:not(.btn):hover{color:var(--text);}
+  .nav-links a.active{color:var(--text);}
 
-    :focus-visible {outline:2px solid #61dafb; outline-offset:3px;}
+  /* Buttons */
+  .btn{display:inline-block; padding:10px 20px; border-radius:999px; font-weight:600; font-size:.9rem; transition:transform .15s ease, border-color .2s ease, background .2s ease;}
+  .btn:hover{transform:translateY(-2px);}
+  .btn-primary{background:var(--accent); color:#fff;}
+  .btn-ghost{border:1px solid var(--border); color:var(--text);}
+  .btn-sm{padding:8px 16px; font-size:.85rem;}
 
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration:0.001ms !important;
-        animation-iteration-count:1 !important;
-        transition-duration:0.001ms !important;
-        scroll-behavior:auto !important;
-      }
-    }
+  /* Hero */
+  .hero{min-height:80vh; display:flex; flex-direction:column; justify-content:center; gap:var(--space-2); padding-top:var(--space-6);}
+  .eyebrow{color:var(--accent); font-weight:600; letter-spacing:.04em; text-transform:uppercase; font-size:.85rem;}
+  .hero h1{font-size:clamp(2rem, 4vw + 1rem, 3.5rem); line-height:1.15; font-weight:700; max-width:20ch;}
+  .hero-sub{color:var(--text-muted); font-size:clamp(1rem, .5vw + .9rem, 1.15rem); max-width:60ch;}
+  .hero-ctas{display:flex; gap:var(--space-2); margin-top:var(--space-2); flex-wrap:wrap;}
 
-    /* Canvas background */
-    #bg {
-      position:fixed;
-      top:0;
-      left:0;
-      width:100%;
-      height:100%;
-      z-index:-1;
-      background:#0f0f11;
-    }
-    
-    /* Sidebar */
-    .sidebar {
-      position:fixed;
-      top:0; left:0;
-      width:250px; height:100%;
-      background:rgba(21,21,23,0.95);
-      padding:30px 20px;
-      display:flex;
-      flex-direction:column;
-      justify-content:space-between;
-      z-index:1000;
-      transition: transform 0.3s ease;
-    }
-    .sidebar h1 {font-size:1.5rem; color:#61dafb; margin-bottom:30px;}
-    .sidebar nav a {display:block; margin:15px 0; font-weight:600; transition: color 0.3s; padding:6px 0;}
-    .sidebar nav a.active {color:#fff; text-decoration:underline;}
-    .sidebar nav a:hover {color:#9ae6ff;}
-    .sidebar footer {font-size:0.85rem; color:#888; text-align:center;}
+  /* Section title */
+  .section-title{font-size:clamp(1.5rem, 2vw + 1rem, 2rem); font-weight:700; margin-bottom:var(--space-4);}
 
-    /* Mobile nav toggle + backdrop */
-    .menu-toggle {
-      display:none;
-      position:fixed;
-      top:16px; left:16px;
-      width:44px; height:44px;
-      align-items:center;
-      justify-content:center;
-      background:rgba(21,21,23,0.95);
-      border:1px solid rgba(97,218,251,0.3);
-      border-radius:10px;
-      color:#61dafb;
-      cursor:pointer;
-      z-index:1200;
-    }
-    .menu-toggle svg {width:22px; height:22px;}
-    .backdrop {
-      display:none;
-      position:fixed;
-      inset:0;
-      background:rgba(0,0,0,0.5);
-      z-index:900;
-      opacity:0;
-      transition:opacity 0.3s ease;
-    }
+  /* Work */
+  .project-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:var(--space-3);}
+  .project-card{background:var(--surface); border:1px solid var(--border); border-radius:var(--radius); padding:var(--space-3); transition:transform .2s ease, border-color .2s ease;}
+  .project-card:hover{transform:translateY(-3px); border-color:rgba(99,102,241,.4);}
+  .project-card-muted{display:flex; flex-direction:column; justify-content:center;}
+  .card-tags{display:flex; flex-wrap:wrap; gap:8px; margin-bottom:var(--space-2);}
+  .card-tags span{font-size:.72rem; font-weight:600; color:var(--accent); background:var(--accent-soft); border:1px solid rgba(99,102,241,.25); padding:3px 10px; border-radius:999px;}
+  .project-card h3{font-size:1.15rem; margin-bottom:8px;}
+  .project-card p{color:var(--text-muted); font-size:.95rem; margin-bottom:var(--space-2);}
+  .card-links{display:flex; gap:var(--space-2); font-weight:600; font-size:.9rem;}
+  .card-links a{color:var(--accent);}
+  .card-links a:hover{text-decoration:underline;}
 
-    /* Content */
-    .content {margin-left:250px; flex:1; padding:60px 20px;}
-    section {min-height:100vh; padding:80px 20px; max-width:1000px; margin:auto; opacity:0; transform:translateY(40px); transition: all 0.8s ease;}
-    section.visible {opacity:1; transform:translateY(0);}
-    section h2 {text-align:center; margin-bottom:40px; font-size:2rem; color:#61dafb;}
+  /* About */
+  .about-lead{color:var(--text-muted); font-size:1.05rem; max-width:65ch; margin-bottom:var(--space-4);}
+  .about-sub{font-size:1rem; text-transform:uppercase; letter-spacing:.04em; color:var(--text-muted); margin-bottom:var(--space-2);}
+  .about-sub:not(:first-of-type){margin-top:var(--space-4);}
+  .chip-row{display:flex; flex-wrap:wrap; gap:10px;}
+  .chip-row span{background:var(--surface); border:1px solid var(--border); padding:6px 14px; border-radius:999px; font-size:.85rem; font-weight:500;}
+  .timeline{list-style:none; display:flex; flex-direction:column; gap:var(--space-2);}
+  .timeline li{color:var(--text-muted); font-size:.95rem; padding-left:var(--space-2); border-left:2px solid var(--border);}
+  .timeline li strong{color:var(--text); display:block; font-weight:600; margin-bottom:2px;}
 
-    /* Hero */
-    #hero {display:flex; justify-content:center; align-items:center; flex-direction:column; text-align:center;}
-    #typing {font-size:2.5rem; font-weight:700; color:#61dafb; border-right:3px solid #61dafb; white-space:nowrap; overflow:hidden; width:0; animation: typing 3s steps(30,end) forwards, blink 0.7s infinite;}
-    #subtitle {margin-top:20px; font-size:1.2rem; color:#9ae6ff; text-align:center;}
-    @keyframes typing {from{width:0} to{width:100%}}
-    @keyframes blink {50%{border-color:transparent}}
+  /* Contact */
+  .contact{text-align:center; display:flex; flex-direction:column; align-items:center; gap:var(--space-3);}
+  .contact-cta-row{display:flex; gap:var(--space-2); flex-wrap:wrap; justify-content:center;}
+  .btn.copy-btn{background:transparent; border:1px solid var(--border); color:var(--text-muted); cursor:pointer; font-family:inherit;}
+  .btn.copy-btn.copied{color:var(--accent); border-color:var(--accent);}
+  .contact-links{display:flex; gap:var(--space-4); font-weight:600;}
+  .contact-links a{color:var(--text-muted); transition:color .2s;}
+  .contact-links a:hover{color:var(--accent);}
 
-    /* About Section */
-    .about-cards {display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:25px; margin-top:20px;}
-    .about-card {background:#18181c; padding:30px 25px; border-radius:15px; box-shadow:0 6px 18px rgba(0,0,0,0.6); transition: transform 0.3s, box-shadow 0.3s;}
-    .about-card:hover {transform:translateY(-4px); box-shadow:0 0 16px rgba(97,218,251,0.3);}
-    .about-card h3 {margin-bottom:20px; color:#61dafb; text-align:center; font-size:1.5rem;}
-    .about-card ul {list-style:none; padding-left:0;}
-    .about-card ul li {margin-bottom:12px; line-height:1.5; position:relative; padding-left:25px;}
-    .about-card ul li::before {content:"✓"; color:#61dafb; position:absolute; left:0; top:0; font-weight:bold;}
+  footer{text-align:center; color:var(--text-muted); font-size:.85rem; padding-block:var(--space-4);}
 
-    /* Tech lists */
-    .tech-icons {display:flex; flex-direction:column; align-items:center; gap:25px; margin-top:10px;}
-    .tech-icons div {width:100%;}
-    .tech-icons div p {font-weight:600; color:#61dafb; text-align:center; margin-bottom:10px;}
-    .tech-icons ul {list-style:none; padding-left:0;}
-    .tech-icons ul li {margin-bottom:8px;}
-
-    /* Projects */
-    .projects {display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:25px;}
-    .card {background:#1b1b1f; padding:20px; border-radius:12px; box-shadow:0 4px 15px rgba(0,0,0,0.6); transition: transform 0.3s, box-shadow 0.3s;}
-    .card:hover {transform:translateY(-6px); box-shadow:0 0 16px rgba(97,218,251,0.35);}
-    .card h3 {margin-bottom:10px; color:#9ae6ff;}
-    .card p {margin-bottom:10px; font-size:0.95rem;}
-    .card a {font-weight:600; display:inline-block; margin-top:4px;}
-    .card-tags {display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px;}
-    .card-tags span {font-size:0.75rem; font-weight:600; color:#9ae6ff; background:rgba(97,218,251,0.12); border:1px solid rgba(97,218,251,0.3); padding:3px 10px; border-radius:20px;}
-
-    /* Contact */
-    #contact {
-      display:flex;
-      flex-direction:column;
-      justify-content:flex-start; 
-      align-items:center;
-      min-height:70vh; 
-      padding-top:40px; 
-    }
-    .contact-cards {display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:25px; width:100%; max-width:800px;}
-    .contact-card {background:#18181c; padding:25px; border-radius:15px; text-align:center; box-shadow:0 4px 12px rgba(0,0,0,0.5); transition: transform 0.3s, box-shadow 0.3s;}
-    .contact-card:hover {transform:translateY(-4px); box-shadow:0 0 16px rgba(97,218,251,0.3);}
-    .contact-card p {font-size:1.3rem; color:#61dafb; margin-bottom:10px; display:flex; align-items:center; justify-content:center; gap:10px;}
-    .contact-card svg {width:24px; height:24px; flex-shrink:0;}
-    .contact-card a {font-weight:600; color:#e6e6e6; word-break:break-all;}
-    .contact-card a:hover {color:#9ae6ff;}
-    .copy-btn {display:block; margin:10px auto 0; padding:6px 14px; font-size:0.8rem; font-weight:600; font-family:inherit; color:#61dafb; background:transparent; border:1px solid rgba(97,218,251,0.4); border-radius:20px; cursor:pointer; transition:background 0.2s, color 0.2s;}
-    .copy-btn:hover {background:rgba(97,218,251,0.12);}
-    .copy-btn.copied {color:#e6e6e6; border-color:#888;}
-
-    /* Mobile adjustments */
-    @media(max-width:768px){
-      .sidebar {
-        transform:translateX(-100%);
-        padding-top:90px;
-      }
-      .sidebar.active {
-        transform:translateX(0);
-      }
-      .backdrop.active {
-        display:block;
-        opacity:1;
-      }
-      .content {
-        margin-left: 0;
-        padding: 90px 20px 40px;
-      }
-      #hero {
-        min-height:80vh;
-      }
-      #typing {
-        font-size: 1.7rem;
-        white-space:normal;
-        width:auto;
-        border-right:none;
-        animation:none;
-      }
-      #subtitle {
-        font-size: 0.95rem;
-      }
-      .about-cards, .projects, .contact-cards {
-        grid-template-columns: 1fr;
-      }
-      .menu-toggle { display:flex; }
-    }
-
-  </style>
+  @media (max-width:768px){
+    .nav-links{gap:var(--space-2);}
+    .nav-links a:not(.btn){display:none;}
+  }
+</style>
 </head>
 <body>
 
-  <!-- Canvas for stars -->
-  <canvas id="bg"></canvas>
-
-  <button class="menu-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="sidebar">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
-  </button>
-  <div class="backdrop"></div>
-
-  <aside class="sidebar" id="sidebar">
-    <div>
-      <h1>Giorgio Cosentino</h1>
-      <nav>
-        <a href="#hero" class="active">Home</a>
+  <nav class="nav">
+    <div class="wrap nav-inner">
+      <a href="#home" class="nav-logo">Giorgio Cosentino</a>
+      <div class="nav-links">
+        <a href="#work">Work</a>
         <a href="#about">About</a>
-        <a href="#projects">Projects</a>
         <a href="#contact">Contact</a>
-      </nav>
+        <a href="mailto:giorcose02@gmail.com" class="btn btn-sm">Get in touch</a>
+      </div>
     </div>
-    <footer>© <span id="year"></span> Giorgio Cosentino</footer>
-  </aside>
+  </nav>
 
-  <main class="content">
-    <!-- Hero -->
-    <section id="hero">
-      <div id="typing">Hello, I'm Giorgio Cosentino</div>
-      <div id="subtitle">Full-Stack Developer | Computer Engineer</div>
-    </section>
+  <section id="home" class="wrap hero">
+    <p class="eyebrow">Full-Stack Developer</p>
+    <h1>I build reliable software across the stack — from Linux automation and open-source tooling to machine learning.</h1>
+    <p class="hero-sub">Computer Engineer with a biomedical engineering background, specialized in Linux, automation, open-source packaging, Drupal, and machine learning.</p>
+    <div class="hero-ctas">
+      <a href="#work" class="btn btn-primary">View my work</a>
+      <a href="mailto:giorcose02@gmail.com" class="btn btn-ghost">Get in touch</a>
+    </div>
+  </section>
 
-    <!-- About -->
-    <section id="about">
-      <h2>About Me</h2>
-      <p style="text-align:center; margin-bottom:40px;">
-        I'm a <b>Full-Stack Developer</b> with a background in <b>Computer and Biomedical Engineering</b>, a solid grounding in Software Development and DevOps.<br>
-        Specialized in <b>Linux</b>, <b>Automation</b>, <b>Open-source software packaging</b>, <b>Drupal</b>, and <b>Machine Learning</b>.<br>
-        I enjoy tackling technical challenges and building tools that make advanced technologies more usable and efficient.
-      </p>
-      <div class="about-cards">
-        <div class="about-card">
-          <h3>Education</h3>
-          <ul>
-            <li><b>Bachelor's Degree</b> in Computer & Biomedical Engineering (2025)<br>Magna Graecia University, Italy</li>
-            <li><b>High School Diploma</b> in Computer Science & Telecommunications (2021)<br>Technical Industrial Institute "E. Scalfaro", Italy</li>
-          </ul>
+  <section id="work" class="wrap">
+    <h2 class="section-title">Selected work</h2>
+    <div class="project-grid">
+      <article class="project-card">
+        <div class="card-tags"><span>Docker</span><span>Snapcraft</span><span>Medical Imaging</span></div>
+        <h3>Plastimatch Docker Snap</h3>
+        <p>Shipped an automated Snap package for a leading open-source medical imaging tool — merged upstream into the official Plastimatch GitLab repo.</p>
+        <div class="card-links">
+          <a href="https://github.com/GiorgioCosentino/Plastimatch_docker_snap" target="_blank">GitHub →</a>
+          <a href="https://gitlab.com/plastimatch/plastimatch/-/commit/7655411e49617cf74ec219fc291915d794c6fadc" target="_blank">GitLab →</a>
         </div>
-        <div class="about-card">
-          <h3>Expertise</h3>
-          <ul>
-            <li>Linux systems & virtualization (Debian/Ubuntu, VMs)</li>
-            <li>Software packaging (Snapcraft)</li>
-            <li>Machine Learning (Autoencoder ECG & other projects)</li>
-            <li>Automation, scripting & containerization (Python, Bash, Docker)</li>
-            <li>Software Development (Python, Java, C++)</li>
-            <li>Web development (Drupal CMS)</li>
-          </ul>
-        </div>
-        <div class="about-card">
-          <h3>Technologies</h3>
-          <div class="tech-icons">
-            <div>
-              <p>Programming Languages</p>
-              <ul>
-                <li>Python</li>
-                <li>C++</li>
-                <li>Java</li>
-                <li>PHP</li>
-                <li>JavaScript</li>
-              </ul>
-            </div>
-            <div>
-              <p>Tools & Systems</p>
-              <ul>
-                <li>Linux</li>
-                <li>Docker</li>
-                <li>MySQL</li>
-                <li>Drupal</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+      </article>
+      <article class="project-card">
+        <div class="card-tags"><span>Snapcraft</span><span>Linux</span></div>
+        <h3>Plastimatch Snap</h3>
+        <p>Made Plastimatch installable in seconds on any Linux system via Snap — removing a multi-step manual build process.</p>
+        <div class="card-links"><a href="https://github.com/GiorgioCosentino/Plastimatch-snap" target="_blank">GitHub →</a></div>
+      </article>
+      <article class="project-card">
+        <div class="card-tags"><span>Java</span><span>Machine Learning</span></div>
+        <h3>Java Neural Network</h3>
+        <p>Feedforward neural network built from scratch in Java, applied inside a mobile game.</p>
+        <div class="card-links"><a href="https://github.com/GiorgioCosentino/NeuralNetwork" target="_blank">GitHub →</a></div>
+      </article>
+      <article class="project-card project-card-muted">
+        <h3>More on GitHub</h3>
+        <p>Additional projects and experiments live on my GitHub profile.</p>
+        <div class="card-links"><a href="https://github.com/GiorgioCosentino" target="_blank">Visit profile →</a></div>
+      </article>
+    </div>
+  </section>
 
-    <!-- Projects -->
-    <section id="projects">
-      <h2>Projects</h2>
-      <div class="projects">
-        <div class="card">
-          <h3>Plastimatch Docker Snap</h3>
-          <div class="card-tags"><span>Docker</span><span>Snapcraft</span><span>Medical Imaging</span></div>
-          <p>Automated Snap package for Plastimatch using Docker and Snapcraft, also uploaded to the official Plastimatch repository on GitLab.</p>
-          <a href="https://github.com/GiorgioCosentino/Plastimatch_docker_snap" target="_blank">View on GitHub</a>
-          <br>
-          <a href="https://gitlab.com/plastimatch/plastimatch/-/commit/7655411e49617cf74ec219fc291915d794c6fadc" target="_blank">View on GitLab</a>
-        </div>
-        <div class="card">
-          <h3>Plastimatch Snap</h3>
-          <div class="card-tags"><span>Snapcraft</span><span>Linux</span><span>Medical Imaging</span></div>
-          <p>Snap package for Plastimatch, a leading open-source medical imaging tool.</p>
-          <a href="https://github.com/GiorgioCosentino/Plastimatch-snap" target="_blank">View on GitHub</a>
-        </div>
-        <div class="card">
-          <h3>Java Neural Network</h3>
-          <div class="card-tags"><span>Java</span><span>Machine Learning</span></div>
-          <p>Feedforward neural network in Java applied in a mobile game.</p>
-          <a href="https://github.com/GiorgioCosentino/NeuralNetwork" target="_blank">View on GitHub</a>
-        </div>
-        <div class="card">
-          <h3>GitHub Profile</h3>
-          <p>Check other projects on my GitHub profile</p>
-          <a href="https://github.com/GiorgioCosentino" target="_blank">Visit Profile</a>
-        </div>
-      </div>
-    </section>
+  <section id="about" class="wrap">
+    <h2 class="section-title">About</h2>
+    <p class="about-lead">Full-Stack Developer with a background in Computer & Biomedical Engineering. I enjoy tackling technical challenges and building tools that make advanced technologies more usable and efficient.</p>
 
-    <!-- Contact -->
-    <section id="contact">
-      <h2>Contact</h2>
-      <div class="contact-cards">
-        <div class="contact-card">
-          <p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg> Email</p>
-          <a href="mailto:giorcose02@gmail.com">giorcose02@gmail.com</a>
-          <button class="copy-btn" type="button" data-copy="giorcose02@gmail.com">Copy address</button>
-        </div>
-        <div class="contact-card">
-          <p><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.73.5.98 5.24.98 11.5c0 4.86 3.15 8.98 7.52 10.43.55.1.75-.24.75-.53 0-.26-.01-1.13-.02-2.05-3.06.67-3.71-1.3-3.71-1.3-.5-1.27-1.22-1.61-1.22-1.61-1-.68.07-.67.07-.67 1.1.08 1.68 1.13 1.68 1.13.98 1.68 2.57 1.2 3.2.92.1-.71.38-1.2.7-1.48-2.44-.28-5.01-1.22-5.01-5.43 0-1.2.43-2.18 1.13-2.95-.11-.28-.49-1.4.11-2.92 0 0 .92-.29 3.02 1.13a10.5 10.5 0 0 1 5.5 0c2.1-1.42 3.02-1.13 3.02-1.13.6 1.52.22 2.64.11 2.92.7.77 1.13 1.75 1.13 2.95 0 4.22-2.58 5.15-5.03 5.42.39.34.74 1.01.74 2.03 0 1.47-.01 2.65-.01 3.01 0 .29.2.64.76.53A10.52 10.52 0 0 0 23.02 11.5C23.02 5.24 18.27.5 12 .5Z"/></svg> GitHub</p>
-          <a href="https://github.com/GiorgioCosentino" target="_blank">github.com/GiorgioCosentino</a>
-        </div>
-        <div class="contact-card">
-          <p><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg> LinkedIn</p>
-          <a href="https://www.linkedin.com/in/giorgio-cosentino-75b986363/" target="_blank">linkedin.com/in/giorgio-cosentino</a>
-        </div>
-      </div>
-    </section>
-  </main>
+    <h3 class="about-sub">Stack</h3>
+    <div class="chip-row">
+      <span>Python</span><span>Java</span><span>C++</span><span>PHP</span><span>JavaScript</span><span>Drupal</span><span>Linux</span><span>Docker</span><span>MySQL</span>
+    </div>
+
+    <h3 class="about-sub">Education</h3>
+    <ul class="timeline">
+      <li><strong>Bachelor's Degree, Computer & Biomedical Engineering</strong> — Magna Graecia University, Italy (2025)</li>
+      <li><strong>High School Diploma, Computer Science & Telecommunications</strong> — Technical Industrial Institute "E. Scalfaro", Italy (2021)</li>
+    </ul>
+  </section>
+
+  <section id="contact" class="wrap contact">
+    <h2 class="section-title">Let's talk</h2>
+    <p class="about-lead">Open to interesting problems — feel free to reach out.</p>
+    <div class="contact-cta-row">
+      <a href="mailto:giorcose02@gmail.com" class="btn btn-primary">Say hello — giorcose02@gmail.com</a>
+      <button class="btn btn-ghost copy-btn" type="button" data-copy="giorcose02@gmail.com">Copy address</button>
+    </div>
+    <div class="contact-links">
+      <a href="https://github.com/GiorgioCosentino" target="_blank">GitHub</a>
+      <a href="https://www.linkedin.com/in/giorgio-cosentino-75b986363/" target="_blank">LinkedIn</a>
+    </div>
+  </section>
+
+  <footer>© <span id="year"></span> Giorgio Cosentino</footer>
 
   <script>
-    // Fade-in on scroll
-    const sections = document.querySelectorAll("section");
-    const observer = new IntersectionObserver(entries=>{
-      entries.forEach(entry=>{
-        if(entry.isIntersecting){entry.target.classList.add("visible");}
-      });
-    }, {threshold:0.2});
-    sections.forEach(section=>observer.observe(section));
+    document.getElementById('year').textContent = new Date().getFullYear();
 
-    // Navbar active link
-    const navLinks = document.querySelectorAll(".sidebar nav a");
-    const sectionObserver = new IntersectionObserver(entries=>{
-      entries.forEach(entry=>{
-        if(!entry.isIntersecting) return;
-        navLinks.forEach(link=>link.classList.remove("active"));
-        const id = entry.target.id || "";
-        const selector = `.sidebar nav a[href="#${id}"]`;
-        const link = document.querySelector(selector);
-        if(link) link.classList.add("active");
-      });
-    }, {threshold:0.6});
-    sections.forEach(section=>sectionObserver.observe(section));
+    const nav = document.querySelector('.nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 8);
+    }, { passive: true });
 
-    // Toggle sidebar on mobile
-    const menuToggle = document.querySelector(".menu-toggle");
-    const sidebar = document.querySelector(".sidebar");
-    const backdrop = document.querySelector(".backdrop");
-
-    function closeMenu(){
-      sidebar.classList.remove("active");
-      backdrop.classList.remove("active");
-      menuToggle.setAttribute("aria-expanded","false");
-    }
-    function toggleMenu(){
-      const isOpen = sidebar.classList.toggle("active");
-      backdrop.classList.toggle("active", isOpen);
-      menuToggle.setAttribute("aria-expanded", String(isOpen));
-    }
-    menuToggle.addEventListener("click", toggleMenu);
-    backdrop.addEventListener("click", closeMenu);
-    navLinks.forEach(link=>link.addEventListener("click", closeMenu));
-
-    // Footer year
-    document.getElementById("year").textContent = new Date().getFullYear();
+    const navLinks = document.querySelectorAll('.nav-links a[href^="#"]');
+    const sections = document.querySelectorAll('section[id]');
+    const sectionObserver = new IntersectionObserver((entries) => {
+      const visible = entries.filter(e => e.isIntersecting);
+      if (visible.length === 0) return;
+      const top = visible.reduce((a, b) => (a.intersectionRatio > b.intersectionRatio ? a : b));
+      navLinks.forEach(l => l.classList.remove('active'));
+      const link = document.querySelector(`.nav-links a[href="#${top.target.id}"]`);
+      if (link) link.classList.add('active');
+    }, { threshold: 0.5 });
+    sections.forEach(s => sectionObserver.observe(s));
 
     // Copy email fallback (mailto: needs a configured mail client to open one)
     document.querySelectorAll(".copy-btn").forEach(btn=>{
@@ -389,68 +233,6 @@
         }
       });
     });
-
-    // Stop the typing caret from blinking forever once typing finishes
-    const typingEl = document.getElementById("typing");
-    typingEl.addEventListener("animationend", (e)=>{
-      if(e.animationName === "typing") typingEl.style.borderRightColor = "transparent";
-    });
-
-    // Background stars animation (canvas)
-    const canvas = document.getElementById("bg");
-    const ctx = canvas.getContext("2d");
-    let stars = [];
-    let w, h;
-
-    function initStars(){
-      w = canvas.width = window.innerWidth;
-      h = canvas.height = window.innerHeight;
-      stars = [];
-      for(let i=0;i<120;i++){
-        stars.push({
-          x: Math.random()*w,
-          y: Math.random()*h,
-          r: Math.random()*2,
-          d: Math.random()*0.5
-        });
-      }
-    }
-
-    function drawStars(){
-      ctx.clearRect(0,0,w,h);
-      ctx.fillStyle = "white";
-      ctx.beginPath();
-      for(let i=0;i<stars.length;i++){
-        let s = stars[i];
-        ctx.moveTo(s.x,s.y);
-        ctx.arc(s.x,s.y,s.r,0,Math.PI*2,true);
-      }
-      ctx.fill();
-      moveStars();
-    }
-
-    function moveStars(){
-      for(let i=0;i<stars.length;i++){
-        let s = stars[i];
-        s.y += s.d;
-        if(s.y > h){
-          stars[i] = {x: Math.random()*w, y: 0, r: s.r, d: s.d};
-        }
-      }
-    }
-
-    function animateStars(){
-      drawStars();
-      requestAnimationFrame(animateStars);
-    }
-
-    window.addEventListener("resize", initStars);
-    initStars();
-    if(window.matchMedia("(prefers-reduced-motion: reduce)").matches){
-      drawStars();
-    } else {
-      animateStars();
-    }
   </script>
 </body>
 </html>
